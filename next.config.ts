@@ -49,6 +49,9 @@ const legacyRedirects: Record<string, string> = {
   "/hidradenite2-2": "/hidradenite",
   "/psoriase-2": "/psoriase",
   "/servico": "/cirurgia-dermatologica",
+  // A Dra. Diana Stohmann deixou a clínica (dez/2026). O Dr. Fabrício de
+  // Andrade assumiu cabelos e couro cabeludo; o perfil dele herda o ranking.
+  "/equipe/dra-diana-stohmann": "/equipe/dr-fabricio-de-andrade",
 };
 
 const nextConfig: NextConfig = {

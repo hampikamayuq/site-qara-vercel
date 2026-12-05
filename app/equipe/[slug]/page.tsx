@@ -29,6 +29,7 @@ const profiles: Record<string, Profile> = {
       ["Câncer da pele", "Avaliação, biópsia, planejamento cirúrgico e controle de margens quando indicado.", "/cirurgia-dermatologica"],
       ["Biópsias", "Coleta de amostras da pele, das unhas ou do couro cabeludo para esclarecer o diagnóstico.", "/blog/biopsia-de-pele-quando-e-indicada"],
       ["Dermatologia clínica", "Avaliação de sintomas e lesões da pele, com dermatoscopia quando necessária.", "/dermatologia-clinica"],
+      ["Transplante capilar", "Avaliação de candidatura, planejamento e restauração capilar pela técnica FUE.", "/transplante-capilar"],
     ],
     timeline: [
       ["Formação", "Dermatologia", "Instituto Professor Rubem David Azulay."],
@@ -41,31 +42,6 @@ const profiles: Record<string, Profile> = {
       ["Dr Diego Galvez é um excelente profissional, minha cicatriz ficou imperceptível!", "Marcus Vinícius · Avaliação pública no Google"],
       ["O Dr. Diego fez um excelente trabalho. A blefaroplastia do meu tio ficou incrível. A equipe toda é maravilhosa. Muito feliz por ter eles no Rio de Janeiro!", "Fabiola Chavez · Avaliação pública no Google"],
       ["Gostei bastante do atendimento. O resultado foi maravilhoso 🙏.", "Wallace Tavares · Avaliação pública no Google"],
-    ],
-  },
-  "dra-diana-stohmann": {
-    name: "Dra. Diana Stohmann", role: "Dermatologista · Tricologia e transplante capilar",
-    credential: "CRM-RJ 52-1305301 · RQE 57357",
-    lead: "Atuação dedicada às doenças dos cabelos e do couro cabeludo, da investigação da queda ao transplante capilar pela técnica FUE.",
-    image: "/images/dra-diana.webp", imageW: 1200, imageH: 1423,
-    facts: ["Atendimento também em francês", "Tricoscopia na avaliação capilar", "Transplante capilar pela técnica FUE"],
-    areas: [
-      ["Cabelos e couro cabeludo", "Investigação da queda capilar, alopecias e doenças do couro cabeludo.", "/cabelo"],
-      ["Transplante capilar", "Avaliação da área doadora, padrão de perda e restauração pela técnica FUE.", "/cabelo"],
-      ["Tricoscopia", "Ampliação dos fios e folículos para orientar o diagnóstico.", "/blog/queda-de-cabelo-causas"],
-      ["Alopecias", "Diagnóstico e acompanhamento das alopecias não cicatriciais e cicatriciais.", "/blog/alopecia-androgenetica"],
-    ],
-    timeline: [
-      ["Formação", "Dermatologia e fellow em Tricologia", "Instituto Professor Rubem David Azulay."],
-      ["Atuação", "Clínica QARA", "Doenças dos cabelos e transplante capilar pela técnica FUE, em Copacabana."],
-    ],
-    languages: ["pt-BR", "fr"],
-    quotes: [
-      ["Muito profissional, atenciosa e extremamente dedicada. Explica tudo nos mín detalhes, transmite segurança e passa uma tranquilidade que faz toda a diferença.", "Cristiane Taverna · Avaliação pública no Doctoralia"],
-      ["Cuidadosa com o paciente e detalhista nas explicações, passando confiança na sua especialidade.", "José Francisco · Avaliação pública no Doctoralia"],
-      ["Excelente profissional, saímos satisfeitos da consulta, confiantes no tratamento!", "Luis Lopes · Avaliação pública no Doctoralia"],
-      ["Excelente consulta com atendimento humanizado! Interesse e foco no paciente.", "M.A.C · Avaliação pública no Doctoralia"],
-      ["Muito anteciosa! Me sentir bem a vontade em falar.", "Katia · Avaliação pública no Doctoralia"],
     ],
   },
   "dr-miguel-ceccarelli": {
@@ -119,23 +95,23 @@ const profiles: Record<string, Profile> = {
     ],
   },
   "dr-fabricio-de-andrade": {
-    name: "Dr. Fabrício de Andrade", role: "Dermatologista e pediatra · Dermatopediatria",
-    credential: "CRM-RJ 92.788-0",
-    lead: "Formado em Dermatologia e Pediatria, atua no cuidado da pele de bebês, crianças e adolescentes, integrando o olhar das duas especialidades.",
+    name: "Dr. Fabrício de Andrade", role: "Dermatologista e pediatra · Tricologia e dermatopediatria",
+    credential: "CRM-RJ 92.788-0 · RQE 62266",
+    lead: "Dermatologista e pediatra, atua nas doenças dos cabelos e do couro cabeludo e no cuidado da pele de bebês, crianças e adolescentes.",
     image: "/images/dr-fabricio-de-andrade.webp", imageW: 1023, imageH: 1537,
-    facts: ["Português e inglês", "Dermatologista, pediatra e intensivista pediátrico", "Consultas às terças, quartas e quintas-feiras"],
+    facts: ["Português e inglês", "Dermatologista, pediatra e intensivista pediátrico", "Tricoscopia na avaliação capilar", "Consultas às terças, quartas e quintas-feiras"],
     areas: [
+      ["Cabelos e couro cabeludo", "Investigação da queda capilar com tricoscopia, alopecias e doenças do couro cabeludo.", "/cabelo"],
+      ["Queda de cabelo", "Diagnóstico do padrão de queda e tratamento dirigido à causa.", "/queda-de-cabelo"],
       ["Dermatopediatria", "Avaliação dermatológica de bebês, crianças e adolescentes.", "/dermatopediatria"],
       ["Dermatite atópica", "Diagnóstico, orientação familiar e acompanhamento das crises na infância.", "/blog/dermatite-atopica"],
-      ["Pintas e marcas de nascimento", "Avaliação de manchas, nevos e lesões vasculares desde os primeiros meses de vida.", "/dermatopediatria"],
-      ["Acne na adolescência", "Tratamento adequado à idade para controlar a inflamação e prevenir cicatrizes.", "/dermatopediatria"],
     ],
     timeline: [
       ["Formação", "Dermatologia", "Instituto de Dermatologia Professor Rubem David Azulay, Hospital Geral da Santa Casa da Misericórdia do Rio de Janeiro."],
       ["Formação", "Pediatria e Terapia Intensiva Pediátrica", "Hospital Prontobaby."],
       ["Atuação acadêmica", "Preceptor em Dermatologia", "Preceptor do Ambulatório Geral da Pós-Graduação do Instituto de Dermatologia Professor Rubem David Azulay."],
       ["Agenda", "Horários de atendimento", "Terças-feiras, das 14h às 20h; quartas-feiras, das 10h às 20h; e quintas-feiras, das 10h às 14h."],
-      ["Local", "Clínica QARA · Copacabana", "Rua Santa Clara, 50, salas 521/522, Copacabana, Rio de Janeiro."],
+      ["Atuação", "Clínica QARA · Copacabana", "Doenças dos cabelos e do couro cabeludo e dermatopediatria, na Rua Santa Clara, 50, salas 521/522, Copacabana, Rio de Janeiro."],
     ],
     languages: ["pt-BR", "en"],
     quotes: [
@@ -165,7 +141,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const appointmentHref = slug === "dr-diego-galvez" ? appointmentLinks.diego
     : slug === "dr-miguel-ceccarelli" ? appointmentLinks.miguel
-    : slug === "dra-diana-stohmann" ? appointmentLinks.cabeloDiana
     : slug === "dra-manuela-pedretti" ? appointmentLinks.manuelaPsoriase
     : slug === "dr-fabricio-de-andrade" ? appointmentLinks.dermatopediatria
     : whatsappHref(`Olá, gostaria de consultar horários com ${p.name.split(" ").slice(0, 2).join(" ")}.`);

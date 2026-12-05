@@ -40,7 +40,6 @@ const ROUTE_UPDATED: Record<string, string> = {
   "/equipe": "2026-07-22",
   "/equipe/dr-diego-galvez": "2026-07-22",
   "/equipe/dr-miguel-ceccarelli": "2026-07-22",
-  "/equipe/dra-diana-stohmann": "2026-07-22",
   "/equipe/dra-manuela-pedretti": "2026-07-22",
   "/equipe/dr-fabricio-de-andrade": "2026-07-22",
   "/blog": "2026-07-31",

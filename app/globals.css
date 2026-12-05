@@ -303,7 +303,7 @@ blockquote footer { color: var(--qara-copy); font-size: .75rem; }
 .specialty-portrait { align-self: stretch; min-height: 690px; overflow: hidden; position: relative; }
 .specialty-portrait img { height: 100%; object-fit: cover; object-position: center 18%; width: 100%; }
 .specialty-portrait.portrait-manuela img { object-fit: contain; object-position: center bottom; }
-.hair-hero .specialty-portrait img { object-position: center 20%; }
+.hair-hero .specialty-portrait img { object-position: center 12%; }
 .intro-split { display: grid; gap: 100px; grid-template-columns: 1fr 1fr; }
 .intro-split > div:last-child { color: var(--qara-copy); font-size: 1.05rem; padding-top: 35px; }
 .specialty-story { align-items: start; column-gap: clamp(56px,7vw,112px); display: grid; grid-template-areas: "visual heading" "visual copy"; grid-template-columns: minmax(320px,.88fr) minmax(0,1.12fr); row-gap: 42px; }
@@ -353,7 +353,7 @@ blockquote footer { color: var(--qara-copy); font-size: .75rem; }
 .doctor-band-photo { align-self: stretch; min-height: 580px; position: relative; }
 .doctor-band-photo img { height: 100%; object-fit: cover; object-position: center 18%; width: 100%; }
 .doctor-band-photo.portrait-manuela img { object-fit: contain; object-position: center bottom; }
-.hair-doctor-band .doctor-band-photo img { object-position: center 18%; }
+.hair-doctor-band .doctor-band-photo img { object-position: center 12%; }
 .specialty-faq { display: grid; gap: 95px; grid-template-columns: .75fr 1.25fr; }
 .treatment-feature { align-items: center; display: grid; gap: 90px; grid-template-columns: 1fr 1fr; }
 .treatment-feature > div:first-child p:not(.kicker) { color: var(--qara-copy); }
@@ -411,11 +411,10 @@ blockquote footer { color: var(--qara-copy); font-size: .75rem; }
 .specialist-lead { display: grid; gap: 60px; grid-template-columns: .72fr 2.28fr; }
 .specialist-lead > div:first-child { padding-top: 15px; }
 .specialist-lead > div:first-child p:not(.kicker) { color: var(--qara-copy); font-size: .9rem; max-width: 250px; }
-.craft-specialists { display: grid; gap: 18px; grid-template-columns: repeat(5,1fr); }
+.craft-specialists { display: grid; gap: 18px; grid-template-columns: repeat(4,1fr); }
 .doctor-image { aspect-ratio: 4/5; background-color: var(--qara-image-bg-soft); }
 .doctor-miguel img { object-position: center 18%; }
 .doctor-diego img { object-position: center 18%; }
-.doctor-diana img { object-position: center 20%; }
 .doctor-manuela img { object-fit: contain; object-position: center bottom; }
 .doctor-fabricio img { object-position: center 12%; }
 .specialty-portrait.portrait-fabricio img,

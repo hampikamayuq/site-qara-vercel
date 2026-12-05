@@ -143,7 +143,7 @@ export const specialties: Record<string, Specialty> = {
     doctorImage: "/images/dra-manuela.webp",
     team: [
       ["Dr. Miguel Ceccarelli", "CRM-RJ 52-0109245-6 · RQE 34414", "/images/dr-miguel.webp", "Psoríase ungueal"],
-      ["Dra. Diana Stohmann", "CRM-RJ 52-1305301 · RQE 57357", "/images/dra-diana.webp", "Psoríase do couro cabeludo"],
+      ["Dr. Fabrício de Andrade", "CRM-RJ 92.788-0 · RQE 62266", "/images/dr-fabricio-de-andrade.webp", "Psoríase do couro cabeludo"],
     ],
     faq: [
       ["Psoríase é contagiosa?", "Não. A psoríase é uma doença inflamatória imunomediada (resulta de uma resposta alterada do sistema imunológico) e não passa de uma pessoa para outra por contato, roupas ou objetos compartilhados."],
@@ -293,7 +293,7 @@ export const specialties: Record<string, Specialty> = {
     ],
     process,
     doctor: "Dr. Fabrício de Andrade",
-    credential: "CRM-RJ 92.788-0",
+    credential: "CRM-RJ 92.788-0 · RQE 62266",
     doctorText: "Dermatologista formado no Instituto Professor Rubem David Azulay, com formação também em Pediatria e Terapia Intensiva Pediátrica pelo Hospital Prontobaby. O Dr. Fabrício atende às terças-feiras, das 14h às 20h; quartas-feiras, das 10h às 20h; e quintas-feiras, das 10h às 14h.",
     doctorImage: "/images/dr-fabricio-de-andrade.webp",
     faq: [
@@ -375,7 +375,7 @@ export const specialties: Record<string, Specialty> = {
     doctorText: "Dermatologista com atuação clínica e cirúrgica, o Dr. Diego conduz o tratamento da acne do diagnóstico ao acompanhamento, incluindo a prevenção e o tratamento de manchas e cicatrizes.",
     doctorImage: "/images/dr-diego.webp",
     team: [
-      ["Dr. Fabrício de Andrade", "CRM-RJ 92.788-0", "/images/dr-fabricio-de-andrade.webp", "Acne na adolescência"],
+      ["Dr. Fabrício de Andrade", "CRM-RJ 92.788-0 · RQE 62266", "/images/dr-fabricio-de-andrade.webp", "Acne na adolescência"],
     ],
     faq: [
       ["Acne é causada por falta de limpeza?", "Não. A acne é uma condição inflamatória com participação de oleosidade, hormônios e genética. Lavar o rosto muitas vezes ao dia pode irritar a pele e piorar o quadro; a rotina de cuidados é orientada na consulta."],
@@ -478,7 +478,7 @@ export const specialties: Record<string, Specialty> = {
     intro: [
       "Nem todo paciente com queda de cabelo é candidato ao transplante capilar. A cirurgia é indicada principalmente para alopecia androgenética estável, depois de confirmado o diagnóstico, estabilizada a queda e avaliada a qualidade da área doadora, que é finita. Sem essas etapas, o transplante pode ter resultado insatisfatório e desperdiçar folículos que não voltam.",
       "A avaliação faz sentido quando o afinamento dos fios incomoda de forma consistente, quando o tratamento clínico já estabilizou a queda e a densidade segue insatisfatória, ou quando há dúvida sobre ser ou não candidato. A avaliação inclui tricoscopia e exclui outras causas de queda que contraindicam ou adiam a cirurgia.",
-      "A Dra. Diana Stohmann conduz a avaliação e o planejamento: desenho da linha, estimativa de unidades foliculares e priorização de áreas, alinhados com o paciente. Na técnica FUE (extração de unidades foliculares), os folículos são retirados individualmente da área doadora e implantados nas áreas de rarefação. O tratamento clínico costuma continuar após a cirurgia, e os resultados definitivos são avaliados ao longo de meses.",
+      "O Dr. Diego Gálvez, dermatologista e cirurgião dermatológico, conduz a avaliação e o planejamento: desenho da linha, estimativa de unidades foliculares e priorização de áreas, alinhados com o paciente. Na técnica FUE (extração de unidades foliculares), os folículos são retirados individualmente da área doadora e implantados nas áreas de rarefação. O tratamento clínico costuma continuar após a cirurgia, e os resultados definitivos são avaliados ao longo de meses.",
     ],
     topics: [
       ["Avaliação de candidatura", "Diagnóstico confirmado, queda estabilizada, área doadora adequada e expectativas realistas, confirmados em consulta com tricoscopia, definem quem pode se beneficiar do transplante. Casos não candidatos recebem plano clínico adequado."],
@@ -489,10 +489,10 @@ export const specialties: Record<string, Specialty> = {
       ["Quando o transplante não é indicado", "Alopecias em atividade, doenças do couro cabeludo não controladas e área doadora insuficiente estão entre as situações que contraindicam ou adiam a cirurgia. Nesses casos, o plano clínico vem primeiro."],
     ],
     process,
-    doctor: "Dra. Diana Stohmann",
-    credential: "CRM-RJ 52-1305301 · RQE 57357",
-    doctorText: "Dermatologista dedicada à tricologia, a Dra. Diana conduz a investigação diagnóstica da queda capilar, o tratamento clínico e a avaliação e o planejamento do transplante capilar pela técnica FUE.",
-    doctorImage: "/images/dra-diana.webp",
+    doctor: "Dr. Diego Gálvez",
+    credential: "CRM-RJ 52-0112387-4 · RQE 57517",
+    doctorText: "Dermatologista e cirurgião dermatológico, o Dr. Diego conduz a avaliação de candidatura, o planejamento e a realização do transplante capilar pela técnica FUE. A investigação e o tratamento clínico da queda ficam com o Dr. Fabrício de Andrade, dedicado à tricologia.",
+    doctorImage: "/images/dr-diego.webp",
     faq: [
       ["Quem pode fazer transplante capilar?", "Principalmente pessoas com alopecia androgenética estável, área doadora adequada e expectativas realistas, critérios confirmados em avaliação médica com tricoscopia. Sem diagnóstico correto e queda estabilizada, a cirurgia pode ter resultado insatisfatório."],
       ["Como funciona a técnica FUE?", "Os folículos são extraídos individualmente da área doadora, sem retirada de faixa de pele, e implantados nas áreas de rarefação, conforme o planejamento definido em consulta. O número de unidades foliculares varia caso a caso."],
@@ -706,7 +706,7 @@ export const specialties: Record<string, Specialty> = {
     intro: [
       "Alopecia androgenética, eflúvio telógeno, alopecia areata, doenças do couro cabeludo e alopecias cicatriciais causam queda por mecanismos diferentes, e mais de uma causa pode coexistir na mesma pessoa. Suplementos e tratamentos por conta própria, sem diagnóstico, costumam não ajudar; em alopecias cicatriciais, o atraso pode significar perda definitiva dos fios.",
       "Queda intensa ou persistente, afinamento progressivo e falhas delimitadas justificam a consulta; sintomas no couro cabeludo, como dor, ardor, feridas, descamação intensa ou coceira, pedem avaliação mais breve.",
-      "A investigação é conduzida pela Dra. Diana Stohmann, dermatologista dedicada à tricologia: história detalhada, exame do couro cabeludo e tricoscopia, com exames laboratoriais ou biópsia quando contribuem para o diagnóstico. O tratamento é dirigido à causa, da correção de fatores associados aos medicamentos tópicos e sistêmicos, e, em casos selecionados de alopecia androgenética estável, inclui a avaliação de transplante capilar FUE.",
+      "A investigação é conduzida pelo Dr. Fabrício de Andrade, dermatologista dedicado à tricologia: história detalhada, exame do couro cabeludo e tricoscopia, com exames laboratoriais ou biópsia quando contribuem para o diagnóstico. O tratamento é dirigido à causa, da correção de fatores associados aos medicamentos tópicos e sistêmicos, e, em casos selecionados de alopecia androgenética estável, inclui a avaliação de transplante capilar FUE com o Dr. Diego Gálvez.",
     ],
     topics: [
       ["Alopecia androgenética", "Afinamento progressivo de origem genética e hormonal, com padrões diferentes em homens e mulheres. Começar cedo ajuda a limitar a progressão; o transplante capilar é opção apenas em casos selecionados e estáveis."],
@@ -717,10 +717,10 @@ export const specialties: Record<string, Specialty> = {
       ["Tricoscopia e exames", "A tricoscopia é parte central do exame tricológico: diferencia padrões de queda e orienta a investigação. Laboratório e biópsia do couro cabeludo entram quando acrescentam informação ao diagnóstico."],
     ],
     process,
-    doctor: "Dra. Diana Stohmann",
-    credential: "CRM-RJ 52-1305301 · RQE 57357",
-    doctorText: "Dermatologista dedicada à tricologia, a Dra. Diana conduz a investigação da queda capilar com tricoscopia, o tratamento clínico das alopecias e a avaliação de transplante capilar FUE em casos selecionados.",
-    doctorImage: "/images/dra-diana.webp",
+    doctor: "Dr. Fabrício de Andrade",
+    credential: "CRM-RJ 92.788-0 · RQE 62266",
+    doctorText: "Dermatologista formado no Instituto Professor Rubem David Azulay e dedicado à tricologia, o Dr. Fabrício conduz a investigação da queda capilar com tricoscopia e o tratamento clínico das alopecias. Em casos selecionados, encaminha para avaliação de transplante capilar FUE com o Dr. Diego Gálvez.",
+    doctorImage: "/images/dr-fabricio-de-andrade.webp",
     faq: [
       ["Quantos fios por dia é normal perder?", "Alguma queda diária é esperada e varia entre pessoas e épocas do ano. Mais importante do que contar fios é observar mudanças: queda intensa que persiste, afinamento progressivo, falhas delimitadas ou sintomas no couro cabeludo merecem avaliação."],
       ["Que exames são feitos para investigar a queda?", "A base é a história clínica e a tricoscopia, exame que amplia o couro cabeludo e os fios e diferencia os padrões de queda. Exames laboratoriais ou biópsia são solicitados quando contribuem para o diagnóstico."],

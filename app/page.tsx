@@ -35,12 +35,11 @@ const services = [
 const specialists = [
   ["Dr. Miguel Ceccarelli", "Unhas e dermatologia estética", "miguel", "/images/dr-miguel.webp"],
   ["Dr. Diego Gálvez", "Dermatologia e cirurgia dermatológica", "diego", "/images/dr-diego.webp"],
-  ["Dra. Diana Stohmann", "Tricologia e transplante capilar", "diana", "/images/dra-diana.webp"],
   ["Dra. Manuela Pedretti", "Psoríase e doenças inflamatórias", "manuela", "/images/dra-manuela.webp"],
-  ["Dr. Fabrício de Andrade", "Dermatopediatria", "fabricio", "/images/dr-fabricio-de-andrade.webp"],
+  ["Dr. Fabrício de Andrade", "Tricologia e dermatopediatria", "fabricio", "/images/dr-fabricio-de-andrade.webp"],
 ];
 
-const slugs: Record<string, string> = { miguel: "dr-miguel-ceccarelli", diego: "dr-diego-galvez", diana: "dra-diana-stohmann", manuela: "dra-manuela-pedretti", fabricio: "dr-fabricio-de-andrade" };
+const slugs: Record<string, string> = { miguel: "dr-miguel-ceccarelli", diego: "dr-diego-galvez", manuela: "dra-manuela-pedretti", fabricio: "dr-fabricio-de-andrade" };
 const journalSlugs = ["cancer-da-pele-sinais-de-alerta", "queda-de-cabelo-causas", "dermatite-atopica-no-bebe"];
 const journalArticles = journalSlugs.map(slug => articles.find(article => article.slug === slug)).filter((article): article is (typeof articles)[number] => Boolean(article));
 const blogSrcSet = (src: string) => `${src.replace(/\.webp$/, "-640.webp")} 640w, ${src.replace(/\.webp$/, "-1024.webp")} 1024w, ${src} 1400w`;
@@ -58,7 +57,7 @@ const practicalFaq: [string, string][] = [
   ["Como escolher o dermatologista adequado?", "Conte brevemente sua queixa pelo WhatsApp. Nossa equipe indicará o profissional com a área de atuação mais adequada."],
   ["A clínica atende planos de saúde?", "O atendimento é particular. Emitimos nota fiscal e documentos médicos para solicitação de reembolso, conforme as regras do seu plano."],
   ["Há atendimento por telemedicina?", "Alguns casos podem ser avaliados por telemedicina em todo o Brasil. Procedimentos e exames físicos exigem atendimento presencial."],
-  ["Quais idiomas estão disponíveis?", "A equipe oferece atendimento em português, espanhol, inglês, francês e alemão, conforme disponibilidade do profissional."],
+  ["Quais idiomas estão disponíveis?", "A equipe oferece atendimento em português, espanhol, inglês e alemão, conforme disponibilidade do profissional."],
   ["Onde fica a clínica e como chegar?", "A Clínica QARA fica na Rua Santa Clara, 50, salas 521/522, em Copacabana, Rio de Janeiro, a poucos minutos a pé da estação de metrô Siqueira Campos. Atendemos pacientes de toda a Zona Sul e visitantes hospedados no bairro."],
 ];
 
@@ -170,7 +169,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="assurance-bar" aria-label="Informações essenciais"><div className="shell"><p><strong>Copacabana · Zona Sul</strong><span>Rua Santa Clara, 50 · próximo ao metrô Siqueira Campos</span></p><p><strong>Atendimento particular</strong><span>Nota fiscal e documentação para reembolso</span></p><p><strong>Português, inglês e espanhol</strong><span>Alemão e francês conforme o especialista</span></p></div></section>
+      <section className="assurance-bar" aria-label="Informações essenciais"><div className="shell"><p><strong>Copacabana · Zona Sul</strong><span>Rua Santa Clara, 50 · próximo ao metrô Siqueira Campos</span></p><p><strong>Atendimento particular</strong><span>Nota fiscal e documentação para reembolso</span></p><p><strong>Português, inglês e espanhol</strong><span>Alemão conforme o especialista</span></p></div></section>
 
       <section className="journey-section" id="jornada"><div className="shell journey-grid"><div><h2>Como funciona a consulta: compreender antes de tratar.</h2><p>A avaliação relaciona sintomas, histórico, exame dermatológico e, quando necessário, exames complementares.</p></div><ol><li><b>1</b><div><h3>Escuta e avaliação</h3><p>Você conta o que percebe, há quanto tempo e o que já tentou. O médico examina a pele, os cabelos ou as unhas.</p></div></li><li><b>2</b><div><h3>Diagnóstico e investigação</h3><p>As hipóteses são explicadas. Dermatoscopia, tricoscopia, exames laboratoriais ou biópsia podem ser indicados.</p></div></li><li><b>3</b><div><h3>Plano e acompanhamento</h3><p>Benefícios, limites, riscos e alternativas orientam uma decisão compartilhada e o acompanhamento da evolução.</p></div></li></ol></div></section>
 

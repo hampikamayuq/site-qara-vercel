@@ -72,7 +72,7 @@ export function clinicNode() {
       { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "13:00" },
     ],
     areaServed: "Copacabana, Rio de Janeiro",
-    availableLanguage: ["pt-BR", "en", "es", "de", "fr"],
+    availableLanguage: ["pt-BR", "en", "es", "de"],
     hasMap: clinicContact.mapsUrl,
     sameAs: [clinicContact.instagramUrl, clinicContact.doctoraliaUrl],
     taxID: "44.697.695/0001-88",

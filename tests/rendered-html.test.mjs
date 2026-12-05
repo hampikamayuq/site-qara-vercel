@@ -103,7 +103,7 @@ test("ships the responsive premium consultation hero", async () => {
   assert.match(html, /alt=""/);
 });
 
-test("lists all five available clinic languages", async () => {
+test("lists all four available clinic languages", async () => {
   const workerUrl = new URL("./prerendered.mjs", import.meta.url);
   workerUrl.searchParams.set("language-test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -115,8 +115,8 @@ test("lists all five available clinic languages", async () => {
   const html = await response.text();
 
   assert.match(html, /Português, inglês e espanhol/);
-  assert.match(html, /Alemão e francês conforme o especialista/);
-  assert.match(html, /"availableLanguage":\["pt-BR","en","es","de","fr"\]/);
+  assert.match(html, /Alemão conforme o especialista/);
+  assert.match(html, /"availableLanguage":\["pt-BR","en","es","de"\]/);
 });
 
 test("keeps international main content labelled in its rendered language", async () => {
@@ -236,7 +236,7 @@ test("renders only the approved conversion contract across public conversion rou
   // /hidradenite e /vitiligo ficaram de fora e as conversões delas foram
   // descartadas em silêncio sem nenhum teste acusar.
   const specialties = [...conversionAllowlists.specialty];
-  const doctors = ["dr-miguel-ceccarelli", "dr-diego-galvez", "dra-diana-stohmann", "dra-manuela-pedretti", "dr-fabricio-de-andrade"];
+  const doctors = ["dr-miguel-ceccarelli", "dr-diego-galvez", "dra-manuela-pedretti", "dr-fabricio-de-andrade"];
   const routes = ["/", ...specialties.map(slug => `/${slug}`), ...doctors.map(slug => `/equipe/${slug}`), "/en", "/es", "/blog", ...articleSlugs.map(slug => `/blog/${slug}`)];
   const approvedAttributes = new Set(["event", "placement", "variant", "context", "doctor", "specialty", "article", "category", "locale", "to-locale"]);
 
@@ -388,7 +388,9 @@ test("uses the approved WhatsApp booking links by page and specialty", async () 
     ["/", "https://wa.me/5521992189718?text=Ol%C3%A1+conheci+o+trabalho+da+Clinica+pela+p%C3%A1gina+e+gostaria+de+agendar+uma+consulta."],
     ["/equipe/dr-diego-galvez", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Diego%20Galvez"],
     ["/cirurgia-dermatologica", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Diego%20Galvez"],
-    ["/cabelo", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cabelo%20com%20a%20Dra.%20Diana%20Stohmann"],
+    ["/cabelo", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cabelo%20com%20o%20Dr.%20Fabr%C3%ADcio%20de%20Andrade"],
+    ["/queda-de-cabelo", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cabelo%20com%20o%20Dr.%20Fabr%C3%ADcio%20de%20Andrade"],
+    ["/transplante-capilar", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20transplante%20capilar%20com%20o%20Dr.%20Diego%20Galvez"],
     ["/equipe/dr-miguel-ceccarelli", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Miguel%20Ceccarelli"],
     ["/dermatopediatria", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20de%20dermatopediatria"],
     ["/unhas", "https://api.whatsapp.com/send?phone=5521992189718&amp;text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Miguel%20Ceccarelli"],
@@ -407,6 +409,22 @@ test("uses the approved WhatsApp booking links by page and specialty", async () 
   }
 });
 
+// A Dra. Diana Stohmann deixou a clínica: nenhuma página pode continuar
+// apresentando-a como parte da equipe ou responsável por uma área.
+test("does not present former team members on any page", async () => {
+  const workerUrl = new URL("./prerendered.mjs", import.meta.url);
+  workerUrl.searchParams.set("former-team-test", `${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+  const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
+  const ctx = { waitUntil() {}, passThroughOnException() {} };
+  for (const route of ["/", "/equipe", "/cabelo", "/queda-de-cabelo", "/transplante-capilar", "/psoriase", "/equipe/dr-fabricio-de-andrade", "/en", "/es", "/blog/queda-de-cabelo-causas"]) {
+    const response = await worker.fetch(new Request(`http://localhost${route}`, { headers: { accept: "text/html" } }), env, ctx);
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    assert.doesNotMatch(html, /Diana Stohmann|dra-diana/, route);
+  }
+});
+
 // A home passou a emitir três nós: a clínica (entidade), a página e a FAQ. As
 // referências entre eles são por @id, então um @id órfão quebra o grafo em
 // silêncio — daí a checagem de resolução.
@@ -419,7 +437,7 @@ test("describes the homepage as one entity graph, with every @id resolved", asyn
   const clinic = nodes.find(node => node["@type"] === "MedicalClinic");
   // Derivados dos arrays que a página renderiza: se um médico ou especialidade
   // entrar na página sem entrar no schema, estas contas divergem.
-  assert.equal(clinic.employee.length, 5);
+  assert.equal(clinic.employee.length, 4);
   assert.equal(clinic.hasOfferCatalog.itemListElement.length, 7);
   // Regra da ordem clínica do DESIGN.md: médica primeiro, estética por último.
   const offered = clinic.hasOfferCatalog.itemListElement.map(item => item.itemOffered.name);
