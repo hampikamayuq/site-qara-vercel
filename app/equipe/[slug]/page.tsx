@@ -7,6 +7,7 @@ import { appointmentLinks, whatsappHref } from "../../clinic-links";
 
 type Profile = {
   name: string; role: string; credential: string; lead: string;
+  description?: string; // meta description quando lead + credencial passa de 160 caracteres
   image: string; imageW: number; imageH: number;
   facts: string[];
   areas: [string, string, string][]; // title, text, href
@@ -97,7 +98,8 @@ const profiles: Record<string, Profile> = {
   "dr-fabricio-de-andrade": {
     name: "Dr. Fabrício de Andrade", role: "Dermatologista e pediatra · Tricologia e dermatopediatria",
     credential: "CRM-RJ 92.788-0 · RQE 62266",
-    lead: "Dermatologista e pediatra, atua nas doenças dos cabelos e do couro cabeludo e no cuidado da pele de bebês, crianças e adolescentes.",
+    lead: "Dermatologista e pediatra, atua nas doenças dos cabelos e do couro cabeludo e no cuidado da pele de crianças, adolescentes e adultos.",
+    description: "Dermatologista e pediatra: doenças dos cabelos e do couro cabeludo e pele de crianças, adolescentes e adultos. CRM-RJ 92.788-0 · RQE 62266.",
     image: "/images/dr-fabricio-de-andrade.webp", imageW: 1023, imageH: 1537,
     facts: ["Português e inglês", "Dermatologista, pediatra e intensivista pediátrico", "Tricoscopia na avaliação capilar", "Consultas às terças, quartas e quintas-feiras"],
     areas: [
@@ -115,6 +117,11 @@ const profiles: Record<string, Profile> = {
     ],
     languages: ["pt-BR", "en"],
     quotes: [
+      ["Atendimento sensacional! O Dr. Fabrício é um excelente dermatologista, muito atencioso, educado e profissional. Me atendeu super bem, explicou tudo com muita clareza e demonstrou muito cuidado. Vale cada centavo! Recomendo de olhos fechados!", "Thiago · Avaliação pública no Doctoralia"],
+      ["O atendimento foi excelente! Gostaria de agradecer muito por toda atenção e dedicação que o Dr. Fabrício teve com a nossa filha!", "Marcelo Pereira · Avaliação pública no Doctoralia"],
+      ["Muito atencioso e acolhedor. Transmite confiança e nos deixa bem à vontade para descrevermos nossas dúvidas e problemas.", "Rui Barana · Avaliação pública no Doctoralia"],
+      ["Excelente médico, delicado, atencioso e extremamente profissional!", "Iracema Mônica M Iriarte Tortima · Avaliação pública no Doctoralia"],
+      ["Me deu segurança no atendimento. Realizou um procedimento de retirada de uma pinta , foi super rápido e tranquilo o procedimento. Com certeza recomendo o atendimento dele !", "R.A · Avaliação pública no Doctoralia"],
       ["Ele foi ótimo, muito detalhado e profissional. Recomendo!", "Andrew L. · Consulta verificada no Doctoralia"],
     ],
     externalProfile: "https://www.doctoralia.com.br/fabricio-de-andrade/dermatologista/rio-de-janeiro",
@@ -129,7 +136,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     title: `${p.name} · ${p.role} | Clínica QARA`,
-    description: `${p.lead} ${p.credential}.`,
+    description: p.description ?? `${p.lead} ${p.credential}.`,
     alternates: { canonical: `/equipe/${slug}` },
     openGraph: { title: `${p.name} · ${p.role}`, description: p.lead, images: [{ url: p.image, width: p.imageW, height: p.imageH, alt: p.name }] },
   };
