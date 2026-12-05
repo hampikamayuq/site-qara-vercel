@@ -35,7 +35,6 @@ const locales = ["pt-BR", "en", "es"];
 const doctors = [
   "dr-miguel-ceccarelli",
   "dr-diego-galvez",
-  "dra-diana-stohmann",
   "dra-manuela-pedretti",
   "dr-fabricio-de-andrade",
 ];

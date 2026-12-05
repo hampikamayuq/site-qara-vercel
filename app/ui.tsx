@@ -144,7 +144,6 @@ export function Breadcrumb({ children, trail }: { children: ReactNode; trail?: [
 
 export const portraitSrcSet: Record<string, string> = {
   "/images/dr-diego.webp": "/images/dr-diego-640.webp 640w, /images/dr-diego-1024.webp 1024w, /images/dr-diego.webp 1351w",
-  "/images/dra-diana.webp": "/images/dra-diana-640.webp 640w, /images/dra-diana-1024.webp 1024w, /images/dra-diana.webp 1200w",
   "/images/dra-manuela.webp": "/images/dra-manuela-640.webp 640w, /images/dra-manuela.webp 852w",
   "/images/dr-fabricio-de-andrade.webp": "/images/dr-fabricio-de-andrade-640.webp 640w, /images/dr-fabricio-de-andrade.webp 1023w",
 };

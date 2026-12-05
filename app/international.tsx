@@ -144,7 +144,7 @@ export const enContent: IntlContent = {
   assurance: [
     ["Copacabana, near the metro", "Rua Santa Clara, 50, by Siqueira Campos station"],
     ["Private care with invoice", "Itemized invoice (nota fiscal) for travel-insurance reimbursement claims"],
-    ["English · Español · Deutsch · Français", "According to the attending physician"],
+    ["English · Español · Deutsch", "According to the attending physician"],
   ],
   servicesTitle: "What we treat.",
   servicesText: "Every area is led by a dedicated dermatologist. Service pages are in Portuguese; message us in English and we will guide you.",
@@ -162,9 +162,8 @@ export const enContent: IntlContent = {
   team: [
     ["Dr. Diego Gálvez", "Dermatology and dermatologic surgery", ["EN", "ES", "PT"], "/images/dr-diego.webp", "dr-diego-galvez"],
     ["Dr. Miguel Ceccarelli", "Nail diseases and aesthetic dermatology", ["EN", "ES", "PT"], "/images/dr-miguel.webp", "dr-miguel-ceccarelli"],
-    ["Dra. Diana Stohmann", "Trichology and hair transplant", ["FR", "PT"], "/images/dra-diana.webp", "dra-diana-stohmann"],
     ["Dra. Manuela Pedretti", "Psoriasis and inflammatory diseases", ["DE", "PT"], "/images/dra-manuela.webp", "dra-manuela-pedretti"],
-    ["Dr. Fabrício de Andrade", "Pediatric dermatology · Dermatologist and pediatrician", ["EN", "PT"], "/images/dr-fabricio-de-andrade.webp", "dr-fabricio-de-andrade"],
+    ["Dr. Fabrício de Andrade", "Trichology and pediatric dermatology · Dermatologist and pediatrician", ["EN", "PT"], "/images/dr-fabricio-de-andrade.webp", "dr-fabricio-de-andrade"],
   ],
   profileLabel: "View profile",
   stepsTitle: "How it works.",
@@ -176,7 +175,7 @@ export const enContent: IntlContent = {
   ],
   faqTitle: "Frequently asked questions.",
   faq: [
-    ["Do the doctors speak English?", "Yes. Dr. Diego Gálvez, Dr. Miguel Ceccarelli and Dr. Fabrício de Andrade provide care in English. Dr. Diego and Dr. Miguel also attend in Spanish, Dra. Diana Stohmann in French and Dra. Manuela Pedretti in German. Tell us your language when booking and we will match you with the right specialist."],
+    ["Do the doctors speak English?", "Yes. Dr. Diego Gálvez, Dr. Miguel Ceccarelli and Dr. Fabrício de Andrade provide care in English. Dr. Diego and Dr. Miguel also attend in Spanish, and Dra. Manuela Pedretti in German. Tell us your language when booking and we will match you with the right specialist."],
     ["Can I use my travel insurance?", "The clinic provides private care and issues an itemized invoice (nota fiscal) and medical documentation you can submit to your travel-insurance provider for reimbursement, according to your policy's rules."],
     ["How do I book an appointment?", "Send us a WhatsApp message in English: the button on this page opens a conversation. Our team confirms the specialist, date and time with you."],
     ["What are the opening hours?", "Monday to Friday from 8am to 9pm, and Saturdays from 8am to 1pm, always by appointment."],
@@ -202,7 +201,7 @@ export const esContent: IntlContent = {
   assurance: [
     ["Copacabana, cerca del metro", "Rua Santa Clara, 50, junto a la estación Siqueira Campos"],
     ["Atención particular con factura", "Factura detallada (nota fiscal) para el reembolso de su seguro de viaje"],
-    ["Español · English · Deutsch · Français", "Según el médico tratante"],
+    ["Español · English · Deutsch", "Según el médico tratante"],
   ],
   servicesTitle: "Qué tratamos.",
   servicesText: "Cada área está a cargo de un dermatólogo dedicado. Las páginas de servicios están en portugués; escríbanos en español y lo orientamos.",
@@ -220,9 +219,8 @@ export const esContent: IntlContent = {
   team: [
     ["Dr. Diego Gálvez", "Dermatología y cirugía dermatológica", ["ES", "EN", "PT"], "/images/dr-diego.webp", "dr-diego-galvez"],
     ["Dr. Miguel Ceccarelli", "Enfermedades de las uñas y dermatología estética", ["ES", "EN", "PT"], "/images/dr-miguel.webp", "dr-miguel-ceccarelli"],
-    ["Dra. Diana Stohmann", "Tricología y trasplante capilar", ["FR", "PT"], "/images/dra-diana.webp", "dra-diana-stohmann"],
     ["Dra. Manuela Pedretti", "Psoriasis y enfermedades inflamatorias", ["DE", "PT"], "/images/dra-manuela.webp", "dra-manuela-pedretti"],
-    ["Dr. Fabrício de Andrade", "Dermatología pediátrica · Dermatólogo y pediatra", ["EN", "PT"], "/images/dr-fabricio-de-andrade.webp", "dr-fabricio-de-andrade"],
+    ["Dr. Fabrício de Andrade", "Tricología y dermatología pediátrica · Dermatólogo y pediatra", ["EN", "PT"], "/images/dr-fabricio-de-andrade.webp", "dr-fabricio-de-andrade"],
   ],
   profileLabel: "Ver perfil",
   stepsTitle: "Cómo funciona.",
@@ -234,7 +232,7 @@ export const esContent: IntlContent = {
   ],
   faqTitle: "Preguntas frecuentes.",
   faq: [
-    ["¿Los médicos hablan español?", "Sí. El Dr. Diego Gálvez y el Dr. Miguel Ceccarelli atienden en español e inglés. La Dra. Diana Stohmann también atiende en francés y la Dra. Manuela Pedretti en alemán. Indique su idioma al agendar y lo conectamos con el especialista adecuado."],
+    ["¿Los médicos hablan español?", "Sí. El Dr. Diego Gálvez y el Dr. Miguel Ceccarelli atienden en español e inglés. La Dra. Manuela Pedretti también atiende en alemán. Indique su idioma al agendar y lo conectamos con el especialista adecuado."],
     ["¿Puedo usar mi seguro de viaje?", "La atención es particular y la clínica emite factura detallada (nota fiscal) y documentación médica que usted puede presentar a su seguro de viaje para reembolso, según las reglas de su póliza."],
     ["¿Cómo agendo una consulta?", "Envíe un mensaje de WhatsApp en español: el botón de esta página abre la conversación. Nuestro equipo confirma con usted el especialista, la fecha y la hora."],
     ["¿Cuál es el horario de atención?", "De lunes a viernes de 8 a 21 h, y sábados de 8 a 13 h, siempre con cita previa."],

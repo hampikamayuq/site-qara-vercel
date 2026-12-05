@@ -13,7 +13,7 @@ export const conversionAllowlists = Object.freeze({
   placement: freeze(["header", "mobile_menu", "hero", "cta_band", "footer", "blog_guidance", "not_found", "article_related", "contact", "floating"]),
   variant: freeze(["schedule", "guidance", "whatsapp", "phone", "maps"]),
   context: freeze(["home", "specialty", "profile", "blog", "article", "international", "not_found"]),
-  doctor: freeze(["dr-miguel-ceccarelli", "dr-diego-galvez", "dra-diana-stohmann", "dra-manuela-pedretti", "dr-fabricio-de-andrade"]),
+  doctor: freeze(["dr-miguel-ceccarelli", "dr-diego-galvez", "dra-manuela-pedretti", "dr-fabricio-de-andrade"]),
   // Também alimenta publicPathnames logo abaixo. Página de condição que não
   // estiver aqui tem todas as conversões descartadas em silêncio, porque
   // createConversionDetailSafely engole o throw e devolve null.

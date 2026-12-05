@@ -65,7 +65,6 @@ const PREPARATION: Record<string, string> = {
 
 const AUTHOR_IMAGES: Record<string, [string, number, number]> = {
   "/equipe/dr-diego-galvez": ["/images/dr-diego.webp", 1351, 1672],
-  "/equipe/dra-diana-stohmann": ["/images/dra-diana.webp", 1200, 1423],
   "/equipe/dra-manuela-pedretti": ["/images/dra-manuela.webp", 852, 1280],
   "/equipe/dr-miguel-ceccarelli": ["/images/dr-miguel.webp", 1000, 1300],
   "/equipe/dr-fabricio-de-andrade": ["/images/dr-fabricio-de-andrade.webp", 1023, 1537],
@@ -78,7 +77,7 @@ const articleAppointmentHref = (slug: string, category: string) => {
   if (slug === "dermatite-atopica") return appointmentLinks.manuelaDermatiteAtopica;
   if (slug === "psoriase-guia-para-pacientes") return appointmentLinks.manuelaPsoriase;
   if (slug === "hidradenite-supurativa") return appointmentLinks.manuelaHidrosadenite;
-  if (category === "Cabelos") return appointmentLinks.cabeloDiana;
+  if (category === "Cabelos") return appointmentLinks.cabeloFabricio;
   if (category === "Unhas") return appointmentLinks.miguel;
   if (category === "Dermatopediatria") return appointmentLinks.dermatopediatria;
   if (category === "Doenças inflamatórias") return appointmentLinks.manuelaPsoriase;
