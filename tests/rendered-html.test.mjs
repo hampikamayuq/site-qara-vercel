@@ -474,3 +474,31 @@ test("keeps the homepage FAQ schema in lockstep with the rendered questions", as
   for (const [index, question] of rendered.entries()) assert.equal(faq.mainEntity[index].name, question);
   for (const question of faq.mainEntity) assert.ok(block.includes(question.acceptedAnswer.text), question.name);
 });
+
+test("keeps English WhatsApp booking consistent and separates hair services", async () => {
+  const { default: worker } = await import("./prerendered.mjs");
+  const response = await worker.fetch(
+    new Request("http://localhost/en", { headers: { accept: "text/html" } }),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+  const waAnchors = anchors.filter(tag => /href="https:\/\/wa\.me\//.test(tag));
+  const placements = ["header", "mobile_menu", "hero", "floating", "footer"];
+  const links = placements.map(placement => {
+    const anchor = waAnchors.find(tag =>
+      tag.includes(`data-conversion-placement="${placement}"`) &&
+      !tag.includes('data-conversion-variant="guidance"')
+    );
+    assert.ok(anchor, placement);
+    return new URL(anchor.match(/href="([^"]+)"/)[1]);
+  });
+  for (const link of links) assert.equal(link.href, links[0].href);
+  assert.equal(links[0].searchParams.get("text"),
+    "Hello! I would like to book an in-person appointment at Clínica QARA in Copacabana, in English.");
+  for (const tag of waAnchors) assert.match(new URL(tag.match(/href="([^"]+)"/)[1]).searchParams.get("text"), /^Hello!/);
+  assert.match(html, /<a[^>]*href="\/cabelo"><div><h3>Hair loss consultation<\/h3><p>[^<]*Dr\. Fabrício/);
+  assert.match(html, /<a[^>]*href="\/transplante-capilar"><div><h3>FUE hair transplant evaluation<\/h3><p>[^<]*Dr\. Diego/);
+});
