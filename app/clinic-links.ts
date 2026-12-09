@@ -22,6 +22,7 @@ export function whatsappApiHref(message: string): string {
 
 export const appointmentLinks = Object.freeze({
   home: clinicContact.whatsappFloatingUrl,
+  english: whatsappHref("Hello! I would like to book an in-person appointment at Clínica QARA in Copacabana, in English."),
   diego: whatsappApiHref("Olá, tudo bem? Gostaria de agendar uma consulta com o Dr. Diego Galvez"),
   cabeloFabricio: whatsappApiHref("Olá, tudo bem? Gostaria de agendar uma consulta de cabelo com o Dr. Fabrício de Andrade"),
   miguel: whatsappApiHref("Olá, tudo bem? Gostaria de agendar uma consulta com o Dr. Miguel Ceccarelli"),
@@ -52,6 +53,7 @@ export const appointmentLinks = Object.freeze({
 // Usada pelo botão flutuante, pelo "Agendar" do header e pelos CTAs das páginas,
 // para que todos os botões de agendar de uma página levem a mesma mensagem.
 const appointmentByPath: Record<string, string> = {
+  "/en": appointmentLinks.english,
   "/dermatologia-clinica": appointmentLinks.diego,
   "/cirurgia-dermatologica": appointmentLinks.diego,
   "/cancer-de-pele": appointmentLinks.diego,

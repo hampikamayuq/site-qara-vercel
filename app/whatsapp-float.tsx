@@ -9,14 +9,15 @@ import { appointmentHrefForPath } from "./clinic-links";
 // nas demais. usePathname resolve durante o prerender estático, então o href
 // correto já sai no HTML — não depende de hidratação.
 export function WhatsAppFloatingButton() {
-  const href = appointmentHrefForPath(usePathname());
+  const path = usePathname();
+  const href = appointmentHrefForPath(path);
   return (
     <a
       className="whatsapp-float"
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Agendar uma consulta pelo WhatsApp (abre em nova aba)"
+      aria-label={path === "/en" ? "Book on WhatsApp (opens in a new tab)" : "Agendar uma consulta pelo WhatsApp (abre em nova aba)"}
       data-conversion-event="whatsapp_click"
       data-conversion-placement="floating"
       data-conversion-variant="schedule"

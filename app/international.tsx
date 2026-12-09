@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { clinicMapsUrl, Footer, Header, portraitSrcSet } from "./ui";
-import { clinicContact, whatsappHref } from "./clinic-links";
+import { appointmentLinks, clinicContact, whatsappHref } from "./clinic-links";
 import { clinicNode, faqPageSchema } from "./seo";
 
 export type IntlContent = {
@@ -124,12 +124,11 @@ export function InternationalPage({ c }: { c: IntlContent }) {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer whatsappUrl={locale === "en" ? appointmentLinks.english : undefined} />
     </>
   );
 }
 
-const WA_EN = whatsappHref("Hello! I'd like to book an appointment at Clínica QARA.");
 const WA_ES = whatsappHref("¡Hola! Me gustaría agendar una consulta en la Clínica QARA.");
 
 export const enContent: IntlContent = {
@@ -138,7 +137,7 @@ export const enContent: IntlContent = {
     kicker: "Clínica QARA · Copacabana, Rio de Janeiro",
     h1: "English-speaking dermatologists in Copacabana.",
     lead: "Clinical and surgical dermatology, hair, nails and inflammatory skin diseases, with appointments, diagnosis and follow-up conducted in English.",
-    cta: "Book on WhatsApp (in English)", ctaHref: WA_EN, quiet: "See our services",
+    cta: "Book on WhatsApp (in English)", ctaHref: appointmentLinks.english, quiet: "See our services",
   },
   siteNote: "Care is available in English; detailed service pages are in Portuguese.",
   assurance: [
@@ -151,7 +150,8 @@ export const enContent: IntlContent = {
   services: [
     ["Clinical dermatology", "Acne, rosacea, spots, allergies and mole checks.", "/dermatologia-clinica"],
     ["Dermatologic surgery", "Biopsies, lesion removal and skin cancer surgery.", "/cirurgia-dermatologica"],
-    ["Hair and scalp", "Hair loss, alopecia and FUE hair transplant.", "/cabelo"],
+    ["Hair loss consultation", "Evaluation of hair loss and scalp conditions with Dr. Fabrício de Andrade.", "/cabelo"],
+    ["FUE hair transplant evaluation", "In-person assessment with Dr. Diego Gálvez to learn whether FUE may be appropriate for you.", "/transplante-capilar"],
     ["Nail diseases", "Fungal infections, ingrown nails and nail surgery.", "/unhas"],
     ["Inflammatory diseases", "Psoriasis, atopic dermatitis and hidradenitis.", "/doencas-inflamatorias"],
     ["Pediatric dermatology", "Skin care for babies, children and teenagers.", "/dermatopediatria"],
