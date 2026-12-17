@@ -82,7 +82,7 @@ test("registers every specialty page in the sitemap and the conversion allowlist
   // página são descartadas sem nenhum sinal. Foi o que aconteceu com
   // /psoriase, /hidradenite e /vitiligo.
   const [sitemap, links] = await Promise.all([
-    readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/route-dates.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/clinic-links.ts", import.meta.url), "utf8"),
   ]);
   const appointmentMap = links.slice(

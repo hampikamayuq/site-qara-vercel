@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 /* eslint-disable @next/next/no-img-element */
 import { Breadcrumb, CtaBand, Footer, Header, portraitSrcSet } from "./ui";
 import { appointmentHrefForPath } from "./clinic-links";
+import { ROUTE_UPDATED } from "./route-dates";
+import { formatPtDate, specialtySources } from "./specialty-sources";
 
 export type Specialty = { eyebrow:string; title:string; lead:string; introTitle:string; intro:string[]; topics:[string,string][]; process:[string,string][]; doctor:string; credential:string; doctorText:string; doctorImage:string; heroImage?:string; heroImageAlt?:string; faq:[string,string][]; related:[string,string][]; team?:[doctor:string, credential:string, doctorImage:string, reason:string][] };
 
@@ -22,9 +24,11 @@ export function SpecialtyTemplate({data, path, feature, children}:{data:Specialt
   const heroBackgroundSrcSet = heroBackgroundImage
     ? `${heroBackgroundImage.replace(/\.webp$/, "-1024.webp")} 1024w, ${heroBackgroundImage} 1672w`
     : undefined;
+  const sources = specialty ? specialtySources[specialty] : undefined;
+  const updated = path ? ROUTE_UPDATED[path] : undefined;
   const schema = path ? {
     "@context":"https://schema.org","@type":"MedicalWebPage",
-    name:data.title,description:data.lead,inLanguage:"pt-BR",
+    name:data.title,description:data.lead,inLanguage:"pt-BR",...(updated&&{dateModified:updated}),...(sources&&{citation:sources.map(([,u])=>u)}),
     url:`https://clinicaqara.com.br${path}`,mainEntityOfPage:`https://clinicaqara.com.br${path}`,
     about:{"@type":"MedicalSpecialty",name:data.eyebrow},
     author:{"@type":"Physician",name:data.doctor,medicalSpecialty:data.doctor==="Dr. Fabrício de Andrade"?["Dermatology","Pediatrics"]:"Dermatology",identifier:data.credential.split(" · "),worksFor:{"@type":"MedicalClinic",name:"Clínica QARA",url:"https://clinicaqara.com.br"}},
@@ -44,6 +48,7 @@ export function SpecialtyTemplate({data, path, feature, children}:{data:Specialt
   {data.team && data.team.length > 0 && <section className="section shell specialty-team"><div><h2>Cuidado em equipe.</h2></div><div className="specialty-team-grid">{data.team.map(([doctor, credential, doctorImage, reason]) => <article key={doctor}><img src={doctorImage} srcSet={portraitSrcSet[doctorImage]} sizes={portraitSrcSet[doctorImage] && "160px"} width={415} height={640} alt={doctor} loading="lazy" decoding="async"/><div><p className="kicker">{reason}</p><h3>{doctor}</h3><p className="credential">{credential}</p><a href={`/equipe/${slugifyDoctor(doctor)}`}>Conhecer formação →</a></div></article>)}</div></section>}
   {children}
   <section className="section shell specialty-faq"><div><h2>O que saber antes de agendar.</h2></div><div className="practical-list">{data.faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  {sources&&updated&&<section className="section shell references specialty-sources" id="fontes"><h2>Fontes e atualização.</h2><p>Conteúdo informativo, sem substituir a consulta. Última atualização: <time dateTime={updated}>{formatPtDate(updated)}</time>.</p><ol>{sources.map(([t,u])=><li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ol></section>}
   <section className="related-reading shell"><h2>Leia mais sobre estas condições.</h2><div>{data.related.map(([t,u])=><a href={u} key={u}>{t}<span>→</span></a>)}</div></section>
   <CtaBand whatsappUrl={appointmentHref}/>
   </main><Footer/></> }
