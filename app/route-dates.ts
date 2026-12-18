@@ -4,7 +4,7 @@
 // importam para o Google e para os crawlers de IA.
 export const ROUTE_UPDATED: Record<string, string> = {
   "": "2026-07-22",
-  "/dermatologia-clinica": "2026-07-22",
+  "/dermatologia-clinica": "2026-12-17",
   "/cirurgia-dermatologica": "2026-07-22",
   "/cancer-de-pele": "2026-12-17",
   "/cirurgia-controle-de-margens": "2026-12-17",
@@ -30,8 +30,8 @@ export const ROUTE_UPDATED: Record<string, string> = {
   "/queda-de-cabelo": "2026-12-17",
   "/cicatrizes-de-acne": "2026-12-17",
   "/blefaroplastia": "2026-12-17",
-  "/dermatologia-da-gestante": "2026-07-31",
-  "/dermatologia-geriatrica": "2026-07-31",
+  "/dermatologia-da-gestante": "2026-12-17",
+  "/dermatologia-geriatrica": "2026-12-17",
   "/en": "2026-07-22",
   "/es": "2026-07-22",
   "/equipe": "2026-07-22",
