@@ -43,13 +43,19 @@ Hospedado na Vercel, com deploy automático a cada push. O framework é
 detectado sozinho; não há `vercel.json` porque a configuração padrão do Next
 já é a correta.
 
-Variáveis de ambiente, ambas opcionais:
+Variáveis de ambiente, todas opcionais:
 
 - `NEXT_PUBLIC_GTM_ID` — container do Google Tag Manager (`GTM-XXXXXXX`). Sem
   ela nada é carregado: nenhum request ao Google, nenhum cookie. Rastrear é
   uma decisão explícita.
 - `NEXT_PUBLIC_CONVERSION_ENDPOINT` — endpoint próprio para receber os eventos
   de conversão. Sem ela o tracker degrada silenciosamente.
+- `NEXT_PUBLIC_VERCEL_ANALYTICS_SRC` e `NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS_SRC` —
+  caminho do script do Web Analytics e do Speed Insights da Vercel (por exemplo
+  `/_vercel/insights/script.js`), como o painel mostra na aba "HTML" ao ativar
+  cada recurso. Carregados pela tag de script em `app/vercel-insights.tsx`, sem
+  os pacotes `@vercel/*`. Ative o recurso no painel antes de definir a variável;
+  sem ela nada é carregado.
 
 ## Conversão
 

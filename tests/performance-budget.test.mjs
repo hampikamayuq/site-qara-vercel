@@ -91,3 +91,52 @@ test("resolves the hero parallax on the compositor, with scroll only as fallback
   assert.match(controller, /CSS\.supports\("animation-timeline", "view\(\)"\)/);
   assert.match(controller, /if \(hero\) \{\s*updateHero\(\);\s*window\.addEventListener\("scroll"/);
 });
+
+// O hero das especialidades é a imagem LCP no celular. Sem `sizes` e com 1122w no
+// srcset, telas 2x ou mais baixavam o arquivo grande (100 a 180KB). A fonte de
+// celular agora para em 828w, e cada variante tem teto de peso.
+test("caps the mobile hero image of every photo specialty page", async () => {
+  const { readdir, stat } = await import("node:fs/promises");
+  const appDir = new URL("../.next/server/app/", import.meta.url);
+  const pages = (await readdir(appDir)).filter(name => name.endsWith(".html"));
+  let checked = 0;
+
+  for (const page of pages) {
+    const html = await readFile(new URL(page, appDir), "utf8");
+    const source = html.match(/<picture class="specialty-photo-hero-media"><source media="\(max-width: 620px\)" srcSet="([^"]+)"( sizes="100vw")?\/>/);
+    if (!source) continue;
+    checked += 1;
+
+    assert.ok(source[2], `${page}: a fonte de celular do hero precisa declarar sizes`);
+    const candidates = source[1].split(", ").map(candidate => candidate.split(" "));
+    assert.deepEqual(candidates.map(([, width]) => width), ["640w", "828w"], `${page}: srcset de celular inesperado`);
+    for (const [path] of candidates) {
+      const { size } = await stat(new URL(`../public${path}`, import.meta.url));
+      assert.ok(size <= 70 * 1024, `${path}: ${(size / 1024).toFixed(1)}KB excede o teto de 70KB do hero de celular`);
+    }
+  }
+
+  assert.ok(checked >= 8, `esperava ao menos 8 páginas com hero fotográfico, achei ${checked}`);
+});
+
+// O React emite <link rel="preload"> para todo <img> sem loading="lazy" e iça os
+// <link> literais do <head>. As duas coisas já vazaram para o HTML: o ícone do
+// WhatsApp disputando prioridade com o LCP e cada fonte declarada duas vezes.
+test("preloads each font once and never the WhatsApp icon", async () => {
+  for (const page of ["index", "acne", "blog"]) {
+    const html = await readFile(new URL(`../.next/server/app/${page}.html`, import.meta.url), "utf8");
+    const preloads = html.match(/<link rel="preload"[^>]*>/g) ?? [];
+    for (const font of ["Telegraf-Regular.woff2", "roboto-400-latin.woff2"]) {
+      assert.equal(preloads.filter(tag => tag.includes(font)).length, 1, `${page}: ${font} deveria ter exatamente um preload`);
+    }
+    assert.equal(preloads.filter(tag => tag.includes("whatsapp-icon")).length, 0, `${page}: o ícone do WhatsApp não deve ter preload`);
+  }
+});
+
+// Mesma regra do GTM: medição é decisão explícita. Sem as variáveis de ambiente,
+// nenhum script da Vercel pode aparecer no HTML.
+test("loads no Vercel measurement script unless it is configured", async () => {
+  if (process.env.NEXT_PUBLIC_VERCEL_ANALYTICS_SRC || process.env.NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS_SRC) return;
+  const html = await readFile(new URL("../.next/server/app/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /vercel-analytics|vercel-speed-insights|window\.va=|window\.si=/);
+});
