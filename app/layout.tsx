@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 import { MotionController } from "./motion-controller";
 import { ConversionTracker } from "./conversion-tracker";
@@ -6,6 +7,7 @@ import { GclidCapture } from "./gclid-capture";
 import { DocumentLanguage } from "./document-language";
 import { GoogleTagManager } from "./gtm";
 import { WhatsAppFloatingButton } from "./whatsapp-float";
+import { VercelInsights } from "./vercel-insights";
 import { DEFAULT_OG_IMAGE, OG_BASE, SITE_URL } from "./seo";
 
 // Só defaults globais. Deliberadamente sem `alternates`: canonical e hreflang
@@ -31,11 +33,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // preload() em vez de <link rel="preload"> escrito no <head>: o React também
+  // iça o <link> literal, e cada fonte saía duas vezes no HTML.
+  preload("/fonts/Telegraf-Regular.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/roboto-400-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html lang="pt-BR">
       <head>
-        <link rel="preload" href="/fonts/Telegraf-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/roboto-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <GoogleTagManager id={process.env.NEXT_PUBLIC_GTM_ID} />
       </head>
       <body data-motion-root>
@@ -45,6 +50,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MotionController />
         <ConversionTracker endpoint={process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT} />
         <GclidCapture />
+        <VercelInsights
+          analyticsSrc={process.env.NEXT_PUBLIC_VERCEL_ANALYTICS_SRC}
+          speedInsightsSrc={process.env.NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS_SRC}
+        />
         <script dangerouslySetInnerHTML={{ __html: `addEventListener("keydown",function(e){if(e.key!=="Escape")return;var d=e.target&&e.target.closest?e.target.closest("details[open]"):null;d=d||document.querySelector(".mega-menu[open],.mobile-menu[open]");if(d){d.removeAttribute("open");var s=d.querySelector("summary");s&&s.focus()}});addEventListener("click",function(e){var l=e.target&&e.target.closest?e.target.closest(".mega-menu[open] a,.mobile-menu[open] a"):null;if(l){var dd=l.closest("details[open]");while(dd){dd.removeAttribute("open");dd=dd.parentElement?dd.parentElement.closest("details[open]"):null}}document.querySelectorAll(".mega-menu[open],.mobile-menu[open]").forEach(function(d){d.contains(e.target)||d.removeAttribute("open")});var f=e.target&&e.target.closest?e.target.closest(".blog-index nav a"):null;if(f){f.closest("nav").querySelectorAll("a").forEach(function(x){x.removeAttribute("aria-current")});f.setAttribute("aria-current","true")}});` }} />
       </body>
     </html>

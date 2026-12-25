@@ -68,7 +68,7 @@ export function Header({ current, conversionContext }: { current?: string; conve
     <header className="site-header">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <div className="shell header-inner">
-        <Link className="wordmark" href="/" aria-label="Clínica QARA, Início">QARA<span>clínica dermatológica</span></Link>
+        <Link className="wordmark" href="/" aria-label="QARA clínica dermatológica, início">QARA<span>clínica dermatológica</span></Link>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <details className="mega-menu">
             <summary>Especialidades <span aria-hidden="true">⌄</span></summary>

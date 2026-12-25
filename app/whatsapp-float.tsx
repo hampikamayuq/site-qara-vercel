@@ -22,7 +22,10 @@ export function WhatsAppFloatingButton() {
       data-conversion-placement="floating"
       data-conversion-variant="schedule"
     >
-      <img src="/images/whatsapp-icon.png" width="64" height="64" alt="" aria-hidden="true" />
+      {/* loading="lazy" impede o React de emitir <link rel="preload"> para o ícone,
+          que disputava prioridade com a imagem LCP. O botão é fixo e visível, então
+          o navegador o carrega logo após o layout. */}
+      <img src="/images/whatsapp-icon.png" width="64" height="64" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </a>
   );
 }

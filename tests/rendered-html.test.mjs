@@ -374,6 +374,8 @@ test("credits aesthetic publications to Dr. Diego and ships the complete contact
   assert.match(html, /whatsapp-float/);
   assert.match(html, /aria-label="Agendar uma consulta pelo WhatsApp \(abre em nova aba\)"/);
   assert.match(html, /<img[^>]+src="\/images\/whatsapp-icon\.png"[^>]+alt=""[^>]*>/);
+  // O nome acessível do logo precisa conter o texto visível (WCAG 2.5.3).
+  assert.match(html, /<a class="wordmark"[^>]*aria-label="QARA clínica dermatológica, início"[^>]*>QARA<span>clínica dermatológica<\/span><\/a>/);
   assert.doesNotMatch(html, /Agendar no WhatsApp/);
   assert.match(html, /conheci\+o\+trabalho\+da\+Clinica/);
 });
